@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jmc-dfs-agent"
+version = "0.1.0"
+description = "Local JMC job log watcher and OCI Object Storage analyzer."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Codex"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+oci = ["oci>=2.161.0"]
+
+[project.scripts]
+jmc-dfs-agent = "jmc_dfs_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

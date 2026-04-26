@@ -1,0 +1,5 @@
+# Core package (editable install from this repo)
+-e .
+
+# Optional but recommended for OCI SDK backend
+oci>=2.161.0

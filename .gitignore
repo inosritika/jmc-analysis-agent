@@ -1,0 +1,7 @@
+.idea/
+.venv/
+__pycache__/
+.pytest_cache/
+.jmc_dfs_agent/
+*.pyc
+

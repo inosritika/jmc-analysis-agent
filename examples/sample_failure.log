@@ -1,0 +1,9 @@
+INFO Starting job execution
+INFO Uploading runtime metadata
+Traceback (most recent call last):
+  File "/opt/app/main.py", line 18, in <module>
+    with open("/opt/data/metadata.json", "r", encoding="utf-8") as handle:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/data/metadata.json'
+ERROR Job failed after dependency bootstrap
+

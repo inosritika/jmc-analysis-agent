@@ -1,0 +1,37 @@
+{
+  "dashboard": {
+    "source": "screenshot-static",
+    "customers": [
+      "All",
+      "SYSTEM",
+      "DM_PATCH",
+      "HEALTH_CHECK",
+      "DELETE_TENANT",
+      "fawdev.DEV1",
+      "fawdev.DEV2",
+      "fawdev.DEV3"
+    ],
+    "job_types": [
+      "All",
+      "Incremental",
+      "Setup",
+      "Poll",
+      "Full Load",
+      "Weekly Maint Job",
+      "Daily Maint Job",
+      "Pod Health Check",
+      "DM Patch",
+      "Module Reset",
+      "Target Model Upgrade",
+      "AdHoc",
+      "Soft Reset",
+      "Hard Reset",
+      "App Upgrade",
+      "App Bundle",
+      "Release Migration Job",
+      "Tenant Maintenance",
+      "NRT",
+      "DBT"
+    ]
+  }
+}

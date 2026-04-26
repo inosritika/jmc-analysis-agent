@@ -1,0 +1,74 @@
+[run]
+job_id = "job_id"
+bucket = "sci50_LOGS"
+prefix = "job_id"
+owner_email = "iitd3289@gmail.com"
+
+# Use the JMC log folder for this specific run.
+# If logs are stored under CustomMetadata/<job_id>/..., keep prefix aligned with the run job_id.
+
+# Optional. Leave blank to auto-fetch namespace.
+ namespace = "fawdev"
+
+# Optional. Use this when you know the exact object name.
+# expected_log_filename = "factory.log"
+
+# Optional. Extra filters if the prefix contains multiple objects.
+# name_contains = ["demo-job-001", "factory"]
+
+[jmc]
+# Optional but recommended: set JMC terminal status so final status is aligned with JMC output.
+# status = "success"
+# status = "failed"
+#
+# Or point to a local status artifact exported from JMC/job-details:
+# status_file = ".jmc_dfs_agent/jmc_status/job_id.json"
+# status_key = "job.status"
+
+[oci]
+# Recommended when you already have a working `oci session authenticate` flow.
+backend = "cli"
+config_file = "~/.oci/config"
+# Set your real OCI profile, or leave it blank to auto-use JMC_DFS_AGENT_SESSION.
+profile = ""
+region = "ap-mumbai-1"
+auth = "security_token"
+authenticate_session = true
+cli_download_mode = "bulk-download"
+
+[watch]
+poll_interval_seconds = 20
+timeout_seconds = 1200
+download_root = ".jmc_dfs_agent/downloads"
+report_root = ".jmc_dfs_agent/reports"
+state_db_path = ".jmc_dfs_agent/history.db"
+max_log_bytes = 2000000
+
+[notify]
+#mode = "stdout"
+#from_email = "jmc-dfs-agent@example.com"
+#subject_prefix = "[JMC DFS Agent]"
+
+# Switch to SMTP later if needed.
+mode = "smtp"
+from_email = "jmc-dfs-agent@local.test"
+subject_prefix = "[JMC DFS Agent]"
+smtp_host = "127.0.0.1"
+smtp_port = 1025
+smtp_username = ""
+smtp_password_env = ""
+
+[insights]
+# mode:
+# - "off"       -> disable LLM insights
+# - "codex"     -> OpenAI Responses API mode (needs OpenAI API key)
+# - "codex-cli" -> local Codex CLI mode (uses your `codex` login/session)
+mode = "off"
+model = "gpt-5.3-codex"
+max_chunk_chars = 120000
+max_chunks = 12
+timeout_seconds = 60
+codex_cli_binary = "codex"
+api_key_env = "OPENAI_API_KEY"
+api_key_file = ".jmc_dfs_agent/openai_api_key.txt"
+api_base = "https://api.openai.com/v1"
